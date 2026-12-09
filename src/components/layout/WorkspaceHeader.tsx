@@ -5,7 +5,13 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { CurrentUserMenu } from '@/shared/components/current-user';
 import { cn } from '@/lib/utils';
 
-export const WorkspaceHeader = ({ isManagementWorkspace = true, fixedGutter = false }: { isManagementWorkspace?: boolean; fixedGutter?: boolean }) => {
+export const WorkspaceHeader = ({
+  isManagementWorkspace = true,
+  fixedGutter = false,
+}: {
+  isManagementWorkspace?: boolean;
+  fixedGutter?: boolean;
+}) => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
 
   return (
@@ -35,7 +41,7 @@ export const WorkspaceHeader = ({ isManagementWorkspace = true, fixedGutter = fa
             </button>
             <div className="flex h-10 items-center gap-2 rounded-full bg-white px-2 pr-4 shadow-[var(--shadow-card)]">
               <img src="/ln-badmintion.svg" alt="" className="size-8 shrink-0" />
-              <span className="text-brand-900 text-sm font-black tracking-tight">LN BADMINTION</span>
+              <span className="text-brand-900 text-sm font-black tracking-tight">LN BADMINTON</span>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
@@ -44,7 +50,6 @@ export const WorkspaceHeader = ({ isManagementWorkspace = true, fixedGutter = fa
           </div>
         </div>
       </header>
-
     </>
   );
 };

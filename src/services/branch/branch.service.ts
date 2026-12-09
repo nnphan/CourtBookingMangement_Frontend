@@ -62,7 +62,7 @@ const generateInitialCourts = (count: number): CourtItem[] => {
 const INITIAL_BRANCHES: Branch[] = [
   {
     id: 'branch-01',
-    branchName: 'LN BADMINTION Arena District 7',
+    branchName: 'LN BADMINTON Arena District 7',
     slug: 'alobo-arena-district-7',
     phone: '0901234567',
     description:
@@ -86,7 +86,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-02',
-    branchName: 'LN BADMINTION Prime Thảo Điền',
+    branchName: 'LN BADMINTON Prime Thảo Điền',
     slug: 'alobo-prime-thao-dien',
     phone: '0908765432',
     description:
@@ -110,7 +110,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-03',
-    branchName: 'LN BADMINTION Central Sport Quận 1',
+    branchName: 'LN BADMINTON Central Sport Quận 1',
     slug: 'alobo-central-sport-quan-1',
     phone: '0912334455',
     description:
@@ -134,7 +134,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-04',
-    branchName: 'LN BADMINTION Park Bình Thạnh',
+    branchName: 'LN BADMINTON Park Bình Thạnh',
     slug: 'alobo-park-binh-thanh',
     phone: '0933445566',
     description:
@@ -158,7 +158,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-05',
-    branchName: 'LN BADMINTION West Star Tân Bình',
+    branchName: 'LN BADMINTON West Star Tân Bình',
     slug: 'alobo-west-star-tan-binh',
     phone: '0977889900',
     description: 'Gần sân bay Tân Sơn Nhất, sàn gỗ phong Bắc Mỹ chống trơn trượt đạt chuẩn BWF.',
@@ -181,7 +181,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-06',
-    branchName: 'LN BADMINTION Elite Cầu Giấy',
+    branchName: 'LN BADMINTON Elite Cầu Giấy',
     slug: 'alobo-elite-cau-giay',
     phone: '0988112233',
     description:
@@ -205,7 +205,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-07',
-    branchName: 'LN BADMINTION Riverside Tây Hồ',
+    branchName: 'LN BADMINTON Riverside Tây Hồ',
     slug: 'alobo-riverside-tay-ho',
     phone: '0944556611',
     description: 'View Hồ Tây cực đẹp, hệ thống lọc không khí và phòng tắm nước nóng chuẩn 5 sao.',
@@ -228,7 +228,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-08',
-    branchName: 'LN BADMINTION Grand Hải Châu',
+    branchName: 'LN BADMINTON Grand Hải Châu',
     slug: 'alobo-grand-hai-chau',
     phone: '0922334455',
     description:
@@ -252,7 +252,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-09',
-    branchName: 'LN BADMINTION Sunrise Sơn Trà',
+    branchName: 'LN BADMINTON Sunrise Sơn Trà',
     slug: 'alobo-sunrise-son-tra',
     phone: '0911223388',
     description:
@@ -276,7 +276,7 @@ const INITIAL_BRANCHES: Branch[] = [
   },
   {
     id: 'branch-10',
-    branchName: 'LN BADMINTION Complex Dĩ An',
+    branchName: 'LN BADMINTON Complex Dĩ An',
     slug: 'alobo-complex-di-an',
     phone: '0966778899',
     description:
@@ -340,7 +340,7 @@ for (let i = 11; i <= 53; i++) {
 
   INITIAL_BRANCHES.push({
     id: `branch-${i.toString().padStart(2, '0')}`,
-    branchName: `LN BADMINTION Badminton Club #${i} (${district})`,
+    branchName: `LN BADMINTON Badminton Club #${i} (${district})`,
     slug: `alobo-badminton-club-${i}-${district.toLowerCase().replace(/\s+/g, '-')}`,
     phone: `090${(1000000 + i * 1793).toString().slice(0, 7)}`,
     description: `Cụm sân cầu lông tiêu chuẩn cao tại ${district}, ${cd.city}. Trang bị hệ thống chiếu sáng chống chói mắt tiêu chuẩn BWF.`,

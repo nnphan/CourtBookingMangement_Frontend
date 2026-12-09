@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* =========================================================================
-   LN BADMINTION — design tokens (Tailwind v4 @theme)
+   LN BADMINTON — design tokens (Tailwind v4 @theme)
    Semantic tokens only. Never use raw hex inside components.
    ========================================================================= */
 @theme {
@@ -83,7 +83,7 @@
   }
 
   body {
-    @apply bg-surface font-sans text-base font-normal text-content-primary antialiased;
+    @apply bg-surface text-content-primary font-sans text-base font-normal antialiased;
   }
 
   :focus-visible {
@@ -101,7 +101,13 @@
   }
 
   @media (pointer: coarse) {
-    .pos-workspace :is(button, input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea) {
+    .pos-workspace
+      :is(
+        button,
+        input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+        select,
+        textarea
+      ) {
       min-height: 44px;
     }
 
@@ -111,7 +117,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -130,7 +135,8 @@
 @utility dashboard-canvas {
   background:
     linear-gradient(to bottom, rgba(14, 101, 52, 0.85), rgba(14, 101, 52, 0.95)),
-    url('https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    url('https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?q=80&w=2070&auto=format&fit=crop')
+      center/cover no-repeat;
 }
 
 @utility bg-gradient-social {
@@ -176,7 +182,7 @@
 }
 
 .scheduler-cell--past::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: rgba(248, 250, 252, 0.75);

@@ -17,7 +17,7 @@ export const SEED_BRANCHES: BadmintonBranch[] = [
   {
     id: 'branch-001',
     slug: 'alobo-arena-quan-1',
-    name: 'LN BADMINTION Arena Badminton Club - Quận 1',
+    name: 'LN BADMINTON Arena Badminton Club - Quận 1',
     tagline: 'Cụm sân cầu lông tiêu chuẩn BWF 5 sao ngay trung tâm Sài Gòn',
     address: '123 Huỳnh Thúc Kháng, Phường Bến Nghé',
     ward: 'Bến Nghé',
@@ -56,7 +56,7 @@ export const SEED_BRANCHES: BadmintonBranch[] = [
     isFeatured: true,
     isPromoted: true,
     description:
-      'LN BADMINTION Arena Quận 1 tự hào là cụm sân cầu lông chất lượng hàng đầu thành phố với 12 sân trải thảm Yonex BWF cao cấp. Hệ thống điều hòa làm mát liên tục duy trì nhiệt độ 24°C, trần cao 11 mét thoáng đãng và hệ thống đèn LED gián tiếp chống lóa tối đa.',
+      'LN BADMINTON Arena Quận 1 tự hào là cụm sân cầu lông chất lượng hàng đầu thành phố với 12 sân trải thảm Yonex BWF cao cấp. Hệ thống điều hòa làm mát liên tục duy trì nhiệt độ 24°C, trần cao 11 mét thoáng đãng và hệ thống đèn LED gián tiếp chống lóa tối đa.',
     rules: [
       'Bắt buộc mang giày đế cao su non chuyên dụng sân cầu lông (non-marking).',
       'Không mang đồ ăn và nước có màu vào trong khu vực thảm thi đấu.',
@@ -294,9 +294,7 @@ export const SEED_BRANCHES: BadmintonBranch[] = [
     isOpenNow: true,
     description:
       'Địa điểm quen thuộc của các giải đấu học sinh, sinh viên và nhân viên văn phòng làng đại học Thủ Đức. Giá ưu đãi đặc biệt cho học sinh - sinh viên vào khung giờ ban ngày (08:00 - 16:00).',
-    rules: [
-      'Xuất trình thẻ học sinh sinh viên để nhận giảm giá 20% khung giờ sáng.',
-    ],
+    rules: ['Xuất trình thẻ học sinh sinh viên để nhận giảm giá 20% khung giờ sáng.'],
     courts: [
       {
         id: 'c4-1',
@@ -449,9 +447,9 @@ export const normalizeBranch = (
       : typeof raw.coverImage === 'string'
         ? [raw.coverImage]
         : [
-          'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=1200&auto=format&fit=crop',
-          'https://images.unsplash.com/photo-1613918108466-292b78a8ef95?q=80&w=1200&auto=format&fit=crop',
-        ];
+            'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1613918108466-292b78a8ef95?q=80&w=1200&auto=format&fit=crop',
+          ];
 
   return {
     id: String(raw.id ?? `branch-${Math.random().toString(36).slice(2, 7)}`),
@@ -459,13 +457,11 @@ export const normalizeBranch = (
       typeof raw.slug === 'string'
         ? raw.slug
         : String(raw.name ?? 'club')
-          .toLowerCase()
-          .replace(/\s+/g, '-'),
-    name: typeof raw.name === 'string' ? raw.name : 'Câu lạc bộ cầu lông LN BADMINTION',
+            .toLowerCase()
+            .replace(/\s+/g, '-'),
+    name: typeof raw.name === 'string' ? raw.name : 'Câu lạc bộ cầu lông LN BADMINTON',
     tagline:
-      typeof raw.tagline === 'string'
-        ? raw.tagline
-        : 'Cụm sân cầu lông tiêu chuẩn chất lượng cao',
+      typeof raw.tagline === 'string' ? raw.tagline : 'Cụm sân cầu lông tiêu chuẩn chất lượng cao',
     address: typeof raw.address === 'string' ? raw.address : 'Hồ Chí Minh',
     ward: typeof raw.ward === 'string' ? raw.ward : '',
     district: typeof raw.district === 'string' ? raw.district : 'Quận 1',
@@ -511,27 +507,27 @@ export const normalizeBranch = (
       Array.isArray(raw.courts) && raw.courts.length > 0
         ? (raw.courts as BranchCourtSummary[])
         : [
-          {
-            id: `${raw.id || 'b'}-c1`,
-            name: 'Sân 1 (VIP)',
-            surface: 'bwf_mat',
-            surfaceLabel: 'Thảm Yonex BWF Pro',
-            category: 'vip',
-            pricePerHour: maxPrice,
-            isAvailableNow: true,
-            availableSlotCount: 6,
-          },
-          {
-            id: `${raw.id || 'b'}-c2`,
-            name: 'Sân 2',
-            surface: 'bwf_mat',
-            surfaceLabel: 'Thảm tiêu chuẩn BWF',
-            category: 'standard',
-            pricePerHour: minPrice,
-            isAvailableNow: true,
-            availableSlotCount: 8,
-          },
-        ],
+            {
+              id: `${raw.id || 'b'}-c1`,
+              name: 'Sân 1 (VIP)',
+              surface: 'bwf_mat',
+              surfaceLabel: 'Thảm Yonex BWF Pro',
+              category: 'vip',
+              pricePerHour: maxPrice,
+              isAvailableNow: true,
+              availableSlotCount: 6,
+            },
+            {
+              id: `${raw.id || 'b'}-c2`,
+              name: 'Sân 2',
+              surface: 'bwf_mat',
+              surfaceLabel: 'Thảm tiêu chuẩn BWF',
+              category: 'standard',
+              pricePerHour: minPrice,
+              isAvailableNow: true,
+              availableSlotCount: 8,
+            },
+          ],
   };
 };
 
@@ -547,11 +543,11 @@ export const branchesApi = {
     )
       ? (rawData as (Partial<BadmintonBranch> & Record<string, unknown>)[])
       : typeof rawData === 'object' &&
-        rawData !== null &&
-        'data' in rawData &&
-        Array.isArray((rawData as { data: unknown }).data)
-        ? ((rawData as { data: unknown[] })
-          .data as (Partial<BadmintonBranch> & Record<string, unknown>)[])
+          rawData !== null &&
+          'data' in rawData &&
+          Array.isArray((rawData as { data: unknown }).data)
+        ? ((rawData as { data: unknown[] }).data as (Partial<BadmintonBranch> &
+            Record<string, unknown>)[])
         : null;
 
     const normalized = (rawList ?? []).map(normalizeBranch);

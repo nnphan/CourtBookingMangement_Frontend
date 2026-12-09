@@ -420,7 +420,7 @@
       "balancedSkill": "Play at your level",
       "filtersLabel": "Match filters",
       "listLabel": "Available matches",
-      "footer": "© 2026 LN BADMINTION. All rights reserved.",
+      "footer": "© 2026 LN BADMINTON. All rights reserved.",
       "resultCount": "{{count}} matches",
       "loading": "Loading available badminton matches",
       "updating": "Updating",
@@ -894,7 +894,7 @@
     "missingPhone": "Your account has no valid phone number. Enter a phone number to continue.",
     "profilePage": {
       "title": "My profile",
-      "description": "Manage the personal details associated with your LN BADMINTION account.",
+      "description": "Manage the personal details associated with your LN BADMINTON account.",
       "sectionTitle": "Personal information",
       "sectionDescription": "Your email and phone number are read-only because they are used to identify your account.",
       "displayName": "Display name",
@@ -1385,7 +1385,7 @@
       "noAccount": "No account yet?",
       "registerLink": "Create one",
       "google": "Continue with Google",
-      "ownerBanner": "Court owner or staff? Tap here to get LN BADMINTION — the venue management app."
+      "ownerBanner": "Court owner or staff? Tap here to get LN BADMINTON — the venue management app."
     },
     "register": {
       "title": "Create account",

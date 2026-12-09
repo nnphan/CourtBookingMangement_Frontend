@@ -30,20 +30,18 @@ export const DiscoveryHeader = () => {
 
   return (
     <header className="border-line bg-surface/95 sticky top-[env(safe-area-inset-top,0px)] z-30 w-full border-b shadow-xs backdrop-blur-md transition-shadow">
-      <div
-        className="customer-page-frame flex h-18 items-center justify-between gap-3"
-      >
+      <div className="customer-page-frame flex h-18 items-center justify-between gap-3">
         {/* Left: Brand Logo */}
         <Link
           to={paths.root}
           className="group flex items-center gap-2.5 rounded-lg py-1 transition-opacity hover:opacity-90 focus-visible:outline-3 focus-visible:outline-[var(--color-focus)]"
-          aria-label="LN BADMINTION - Trang chủ"
+          aria-label="LN BADMINTON - Trang chủ"
         >
           <img src="/ln-badmintion.svg" alt="" className="size-9 shrink-0 sm:size-10" />
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5">
-              <span className="text-content-primary text-sm font-extrabold sm:text-xl tracking-tight">
-                LN BADMINTION
+              <span className="text-content-primary text-sm font-extrabold tracking-tight sm:text-xl">
+                LN BADMINTON
               </span>
             </div>
             <span className="text-content-secondary hidden text-[11px] font-medium sm:block">
@@ -62,7 +60,7 @@ export const DiscoveryHeader = () => {
             <div className="flex items-center gap-1 sm:gap-2">
               <Link
                 to={paths.register}
-                className="text-content-primary hover:text-brand-600 rounded-lg px-2 py-2 text-sm font-bold transition-colors sm:px-3 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]"
+                className="text-content-primary hover:text-brand-600 rounded-lg px-2 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] sm:px-3"
               >
                 {'Đăng ký'}
               </Link>
@@ -71,7 +69,7 @@ export const DiscoveryHeader = () => {
               </span>
               <Link
                 to={paths.login}
-                className="bg-brand-600 hover:bg-brand-700 flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-bold sm:px-4 text-white shadow-xs transition-transform focus-visible:outline-3 focus-visible:outline-[var(--color-focus)] active:scale-95"
+                className="bg-brand-600 hover:bg-brand-700 flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-bold text-white shadow-xs transition-transform focus-visible:outline-3 focus-visible:outline-[var(--color-focus)] active:scale-95 sm:px-4"
               >
                 <UserIcon className="size-4" aria-hidden="true" />
                 {'Đăng nhập'}

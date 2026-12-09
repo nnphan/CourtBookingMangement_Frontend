@@ -45,7 +45,7 @@ export const UserManagementLayout: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 items-center gap-2 rounded-xl bg-white px-2.5 shadow-xs">
               <img src="/ln-badmintion.svg" alt="" className="size-6 shrink-0" />
-              <span className="text-brand-900 text-xs font-black tracking-tight">LN BADMINTION</span>
+              <span className="text-brand-900 text-xs font-black tracking-tight">LN BADMINTON</span>
             </div>
 
             <div className="hidden items-center gap-2 text-xs font-semibold text-white/80 sm:flex">
