@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Building2, Eye, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { Building2, Eye, Pencil, Plus, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Select,
@@ -24,16 +24,12 @@ import { getOwners } from '../api/owner.api';
 import { OWNER_QUERY_KEYS } from '../api/owner.query';
 import type { PaginationMetadata } from '@/types/api';
 import type { Owner, OwnerListItem, OwnerSearchParams } from '../types/owner.types';
-import {
-  DeleteOwnerDialog,
-  OwnerDetailDialog,
-  OwnerFormDialog,
-} from '../components/OwnerDialogs';
+import { OwnerDetailDialog, OwnerFormDialog } from '../components/OwnerDialogs';
 
 type OwnerStatusFilter = 'all' | 'active' | 'inactive';
 type OwnerDialogState =
   | { type: 'create' }
-  | { type: 'detail' | 'edit' | 'delete'; owner: Owner }
+  | { type: 'detail' | 'edit'; owner: Owner }
   | null;
 
 const EMPTY_OWNERS: OwnerListItem[] = [];
@@ -207,7 +203,6 @@ export const OwnerListPage = () => {
           metadata={metadata}
           onDetail={(owner) => setDialog({ type: 'detail', owner })}
           onEdit={(owner) => setDialog({ type: 'edit', owner })}
-          onDelete={(owner) => setDialog({ type: 'delete', owner })}
           onPageChange={setPageNumber}
           onPageSizeChange={changePageSize}
         />
@@ -230,13 +225,6 @@ export const OwnerListPage = () => {
           onClose={() => setDialog(null)}
         />
       )}
-      {dialog?.type === 'delete' && (
-        <DeleteOwnerDialog
-          key={dialog.owner.id}
-          owner={dialog.owner}
-          onClose={() => setDialog(null)}
-        />
-      )}
     </div>
   );
 };
@@ -246,7 +234,6 @@ interface OwnerTableProps {
   metadata: PaginationMetadata | null;
   onDetail: (owner: Owner) => void;
   onEdit: (owner: Owner) => void;
-  onDelete: (owner: Owner) => void;
   onPageChange: (page: number) => void;
   onPageSizeChange: (size: number) => void;
 }
@@ -255,8 +242,7 @@ const OwnerActions = ({
   owner,
   onDetail,
   onEdit,
-  onDelete,
-}: Pick<OwnerTableProps, 'onDetail' | 'onEdit' | 'onDelete'> & { owner: OwnerListItem }) => {
+}: Pick<OwnerTableProps, 'onDetail' | 'onEdit'> & { owner: OwnerListItem }) => {
   const { t } = useTranslation();
 
   if (owner.id === null) {
@@ -284,15 +270,6 @@ const OwnerActions = ({
       >
         <Pencil aria-hidden className="size-4" />
       </Button>
-      <Button
-        type="button"
-        variant="danger"
-        size="sm"
-        onClick={() => onDelete(owner)}
-        aria-label={t('ownerManagement.deleteOwner', { owner: displayName })}
-      >
-        <Trash2 aria-hidden className="size-4" />
-      </Button>
     </div>
   );
 };
@@ -302,7 +279,6 @@ const OwnerTable = ({
   metadata,
   onDetail,
   onEdit,
-  onDelete,
   onPageChange,
   onPageSizeChange,
 }: OwnerTableProps) => {
@@ -362,12 +338,7 @@ const OwnerTable = ({
                   </StatusBadge>
                 </td>
                 <td className={`${tableStyles.td} text-right`}>
-                  <OwnerActions
-                    owner={owner}
-                    onDetail={onDetail}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
-                  />
+                  <OwnerActions owner={owner} onDetail={onDetail} onEdit={onEdit} />
                 </td>
               </tr>
             ))}
@@ -399,12 +370,7 @@ const OwnerTable = ({
                 <dd className="truncate font-mono text-slate-800">{owner.taxId || missing}</dd>
               </div>
             </dl>
-            <OwnerActions
-              owner={owner}
-              onDetail={onDetail}
-              onEdit={onEdit}
-              onDelete={onDelete}
-            />
+            <OwnerActions owner={owner} onDetail={onDetail} onEdit={onEdit} />
           </li>
         ))}
       </ul>

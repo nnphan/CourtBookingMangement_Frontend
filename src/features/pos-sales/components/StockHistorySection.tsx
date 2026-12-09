@@ -63,7 +63,12 @@ function getErrorMessage(error: unknown): string {
   if (error && typeof error === 'object' && 'status' in error && error.status === 403) {
     return 'Bạn không có quyền truy cập dữ liệu hoặc chi nhánh này.';
   }
-  if (error && typeof error === 'object' && 'message' in error && typeof error.message === 'string') {
+  if (
+    error &&
+    typeof error === 'object' &&
+    'message' in error &&
+    typeof error.message === 'string'
+  ) {
     return error.message;
   }
   return 'Đã xảy ra lỗi. Vui lòng thử lại.';
@@ -157,13 +162,13 @@ export const StockHistorySection = ({
             tone="neutral"
           />
           <StatCard
-            label={`Số lượng nhập${scopeSuffix}`}
+            label={`Số lượng nhập`}
             value={qtyFormat.format(summary.totalQuantity)}
             icon={ArrowDownToLine}
             tone="success"
           />
           <StatCard
-            label={`Giá trị nhập${scopeSuffix}`}
+            label={`Giá trị nhập`}
             value={currency.format(summary.totalValue)}
             icon={Banknote}
             tone="primary"
@@ -215,7 +220,7 @@ export const StockHistorySection = ({
                   {incoming ? 'Lịch sử nhập kho' : 'Xuất kho từ POS'}
                 </h2>
                 {movements.data && (
-                  <span className="inline-flex items-center rounded-full border border-brand-100 bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
+                  <span className="border-brand-100 bg-brand-50 text-brand-700 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">
                     {qtyFormat.format(totalCount)} lượt
                   </span>
                 )}
@@ -319,7 +324,7 @@ export const StockHistorySection = ({
             >
               <SelectTrigger
                 aria-label="Danh mục"
-                className="group h-10 w-full rounded-xl border-slate-200 bg-white px-3 text-sm font-medium text-slate-900 shadow-none transition-all hover:border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:ring-offset-0"
+                className="group focus:border-brand-600 focus:ring-brand-600/20 h-10 w-full rounded-xl border-slate-200 bg-white px-3 text-sm font-medium text-slate-900 shadow-none transition-all hover:border-slate-300 focus:ring-2 focus:ring-offset-0"
               >
                 <div className="flex min-w-0 items-center gap-2">
                   <Tags aria-hidden className="size-4 shrink-0 text-slate-400" />
@@ -370,7 +375,10 @@ export const StockHistorySection = ({
             <TableSkeleton rows={6} />
           </div>
         ) : movements.isError ? (
-          <div role="alert" className="flex flex-col items-center justify-center gap-3 p-10 text-center">
+          <div
+            role="alert"
+            className="flex flex-col items-center justify-center gap-3 p-10 text-center"
+          >
             <div className="grid size-14 place-items-center rounded-2xl border border-red-200 bg-red-50 text-red-600">
               <AlertTriangle aria-hidden className="size-7" />
             </div>
@@ -657,14 +665,24 @@ export const StockHistorySection = ({
 
                     {incoming && item.referenceId && (
                       <div className="flex gap-2 pt-1">
-                        <Button asChild size="sm" variant="outline" className="min-h-11 flex-1 rounded-xl">
+                        <Button
+                          asChild
+                          size="sm"
+                          variant="outline"
+                          className="min-h-11 flex-1 rounded-xl"
+                        >
                           <Link to={paths.posReceiptDetail(item.referenceId)}>
                             <Eye aria-hidden className="size-4" />
                             <span>Xem</span>
                           </Link>
                         </Button>
                         {canReceive && (
-                          <Button asChild size="sm" variant="outline" className="min-h-11 flex-1 rounded-xl">
+                          <Button
+                            asChild
+                            size="sm"
+                            variant="outline"
+                            className="min-h-11 flex-1 rounded-xl"
+                          >
                             <Link to={paths.posReceiptEdit(item.referenceId)}>
                               <Pencil aria-hidden className="size-4" />
                               <span>Sửa</span>
@@ -698,4 +716,3 @@ export const StockHistorySection = ({
     </div>
   );
 };
-
