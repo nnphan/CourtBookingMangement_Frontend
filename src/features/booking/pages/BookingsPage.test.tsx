@@ -117,6 +117,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
 });
 
 it('switches period tabs and updates DatePicker reference date', async () => {
@@ -200,6 +201,7 @@ it('opens detail sheet when clicking booking code and renders error/empty states
 });
 
 it('links booking icons to court status details and only offers payment for unpaid bookings', async () => {
+  vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-01T17:59:59+07:00'));
   apiMocks.getBranchBookings.mockResolvedValue({
     ...samplePage,
     items: [sampleItem, { ...sampleItem, bookingId: 'bk-2', bookingCode: 'BK-UNPAID', paymentStatus: 'UNPAID' }],
@@ -215,4 +217,27 @@ it('links booking icons to court status details and only offers payment for unpa
       .toBe('/court-status?branchId=branch-1&bookingId=bk-2&date=2026-12-01');
   }
   expect(region.queryByRole('columnheader', { name: 'Doanh thu' })).toBeNull();
+});
+
+it('disables editing when any slot has started in the booking time zone', async () => {
+  vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-01T18:00:00+07:00'));
+  apiMocks.getBranchBookings.mockResolvedValue({
+    ...samplePage,
+    items: [{
+      ...sampleItem,
+      paymentStatus: 'UNPAID',
+      slots: [
+        { ...sampleItem.slots[0], bookingDetailId: 'future-slot', startTime: '19:00:00', endTime: '20:00:00' },
+        sampleItem.slots[0],
+      ],
+    }],
+  });
+  renderPage();
+
+  const editButtons = await screen.findAllByRole('button', { name: 'Sửa đặt sân' });
+  expect(editButtons).toHaveLength(2);
+  expect(editButtons.every((button) => (button as HTMLButtonElement).disabled)).toBe(true);
+  expect(screen.queryByRole('link', { name: 'Sửa đặt sân' })).toBeNull();
+  expect(screen.getAllByRole('link', { name: 'Thanh toán' })).toHaveLength(2);
+  expect(screen.getAllByRole('link', { name: 'Xóa đặt sân' })).toHaveLength(2);
 });

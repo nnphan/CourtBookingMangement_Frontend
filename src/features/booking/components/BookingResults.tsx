@@ -3,7 +3,7 @@ import { paths } from '@/app/router/paths';
 import { useAuthorization } from '@/features/auth/authorization';
 import { PERMISSIONS as P } from '@/shared/constants/permissions';
 import { useQuery } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AlertTriangle, Banknote, Pencil, RefreshCw, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
@@ -100,20 +100,28 @@ function BookingFields({ booking, excludeCode = false }: { booking: BranchBookin
   );
 }
 
-function BookingActions({ booking }: { booking: BranchBookingListItem }) {
+function BookingActions({ booking, now }: { booking: BranchBookingListItem; now: number }) {
   const { hasPermission, hasAllPermissions } = useAuthorization();
   const params = new URLSearchParams({ branchId: booking.branchId, bookingId: booking.bookingId });
   if (booking.slots[0]) params.set('date', booking.slots[0].bookingDate);
   const destination = `${paths.courtStatus}?${params}`;
+  const editDisabled = booking.slots.some((slot) =>
+    dayjs.tz(`${slot.bookingDate}T${slot.startTime}`, BOOKING_TIME_ZONE).valueOf() <= now,
+  );
   const actions = [
     { label: 'Thanh toán', icon: Banknote, visible: booking.paymentStatus === 'UNPAID' && hasPermission(P.PAYMENT_CREATE) },
-    { label: 'Sửa đặt sân', icon: Pencil, visible: hasPermission(P.BOOKING_UPDATE) },
+    { label: 'Sửa đặt sân', icon: Pencil, visible: hasPermission(P.BOOKING_UPDATE), disabled: editDisabled },
     { label: 'Xóa đặt sân', icon: Trash2, visible: hasAllPermissions([P.BOOKING_CANCEL, P.BOOKING_STATUS_UPDATE]) },
   ];
 
   return (
     <div className="flex items-center gap-1">
-      {actions.filter(({ visible }) => visible).map(({ label, icon: Icon }) => (
+      {actions.filter(({ visible }) => visible).map(({ label, icon: Icon, disabled }) => disabled ? (
+        <button key={label} type="button" disabled aria-label={label} title="Khung giờ đánh đã bắt đầu"
+          className="grid size-9 shrink-0 cursor-not-allowed place-items-center rounded-md border border-slate-200 text-slate-400">
+          <Icon aria-hidden className="size-4" />
+        </button>
+      ) : (
         <Link key={label} to={destination} aria-label={label} title={label}
           className="grid size-9 shrink-0 place-items-center rounded-md border border-slate-200 hover:bg-slate-100">
           <Icon aria-hidden className="size-4" />
@@ -127,6 +135,12 @@ export function BookingResults({ items, onOpen }: {
   items: BranchBookingListItem[];
   onOpen: (booking: BranchBookingListItem, trigger: HTMLButtonElement) => void;
 }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const codeButton = (booking: BranchBookingListItem) => (
     <button
       type="button"
@@ -162,7 +176,7 @@ export function BookingResults({ items, onOpen }: {
                     {label === 'Mã đặt sân' ? codeButton(booking) : value(booking)}
                   </td>
                 ))}
-                <td className="border-b border-slate-100 px-3.5"><BookingActions booking={booking} /></td>
+                <td className="border-b border-slate-100 px-3.5"><BookingActions booking={booking} now={now} /></td>
               </tr>
             ))}
           </tbody>
@@ -173,7 +187,7 @@ export function BookingResults({ items, onOpen }: {
           <li key={booking.bookingId} className="min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs">
             <h2 className="mb-3 border-b border-slate-100 pb-2.5">{codeButton(booking)}</h2>
             <BookingFields booking={booking} excludeCode />
-            <div className="mt-3"><BookingActions booking={booking} /></div>
+            <div className="mt-3"><BookingActions booking={booking} now={now} /></div>
           </li>
         ))}
       </ul>
