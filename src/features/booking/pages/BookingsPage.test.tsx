@@ -204,7 +204,10 @@ it('links booking icons to court status details and only offers payment for unpa
   vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-01T17:59:59+07:00'));
   apiMocks.getBranchBookings.mockResolvedValue({
     ...samplePage,
-    items: [sampleItem, { ...sampleItem, bookingId: 'bk-2', bookingCode: 'BK-UNPAID', paymentStatus: 'UNPAID' }],
+    items: [
+      sampleItem,
+      { ...sampleItem, bookingId: 'bk-2', bookingCode: 'BK-UNPAID', paymentStatus: 'UNPAID', paymentMethod: 'SEPAY' },
+    ],
   });
   renderPage();
 
@@ -219,13 +222,20 @@ it('links booking icons to court status details and only offers payment for unpa
   expect(region.queryByRole('columnheader', { name: 'Doanh thu' })).toBeNull();
 });
 
-it('disables editing when any slot has started in the booking time zone', async () => {
+it.each([
+  { paymentMethod: 'SEPAY', paymentDisabled: true },
+  { paymentMethod: 'CASH', paymentDisabled: false },
+] as const)('disables editing and applies the $paymentMethod payment rule when any slot has started', async ({
+  paymentMethod,
+  paymentDisabled,
+}) => {
   vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-01T18:00:00+07:00'));
   apiMocks.getBranchBookings.mockResolvedValue({
     ...samplePage,
     items: [{
       ...sampleItem,
       paymentStatus: 'UNPAID',
+      paymentMethod,
       slots: [
         { ...sampleItem.slots[0], bookingDetailId: 'future-slot', startTime: '19:00:00', endTime: '20:00:00' },
         sampleItem.slots[0],
@@ -238,6 +248,10 @@ it('disables editing when any slot has started in the booking time zone', async 
   expect(editButtons).toHaveLength(2);
   expect(editButtons.every((button) => (button as HTMLButtonElement).disabled)).toBe(true);
   expect(screen.queryByRole('link', { name: 'Sửa đặt sân' })).toBeNull();
-  expect(screen.getAllByRole('link', { name: 'Thanh toán' })).toHaveLength(2);
+  const paymentLinks = screen.queryAllByRole('link', { name: 'Thanh toán' });
+  const paymentButtons = screen.queryAllByRole<HTMLButtonElement>('button', { name: 'Thanh toán' });
+  expect(paymentLinks).toHaveLength(paymentDisabled ? 0 : 2);
+  expect(paymentButtons).toHaveLength(paymentDisabled ? 2 : 0);
+  expect(paymentButtons.every((button) => button.disabled)).toBe(true);
   expect(screen.getAllByRole('link', { name: 'Xóa đặt sân' })).toHaveLength(2);
 });

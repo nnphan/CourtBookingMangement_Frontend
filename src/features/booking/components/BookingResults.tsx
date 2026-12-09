@@ -105,12 +105,17 @@ function BookingActions({ booking, now }: { booking: BranchBookingListItem; now:
   const params = new URLSearchParams({ branchId: booking.branchId, bookingId: booking.bookingId });
   if (booking.slots[0]) params.set('date', booking.slots[0].bookingDate);
   const destination = `${paths.courtStatus}?${params}`;
-  const editDisabled = booking.slots.some((slot) =>
+  const hasStartedSlot = booking.slots.some((slot) =>
     dayjs.tz(`${slot.bookingDate}T${slot.startTime}`, BOOKING_TIME_ZONE).valueOf() <= now,
   );
   const actions = [
-    { label: 'Thanh toán', icon: Banknote, visible: booking.paymentStatus === 'UNPAID' && hasPermission(P.PAYMENT_CREATE) },
-    { label: 'Sửa đặt sân', icon: Pencil, visible: hasPermission(P.BOOKING_UPDATE), disabled: editDisabled },
+    {
+      label: 'Thanh toán',
+      icon: Banknote,
+      visible: booking.paymentStatus === 'UNPAID' && hasPermission(P.PAYMENT_CREATE),
+      disabled: booking.paymentMethod === 'SEPAY' && hasStartedSlot,
+    },
+    { label: 'Sửa đặt sân', icon: Pencil, visible: hasPermission(P.BOOKING_UPDATE), disabled: hasStartedSlot },
     { label: 'Xóa đặt sân', icon: Trash2, visible: hasAllPermissions([P.BOOKING_CANCEL, P.BOOKING_STATUS_UPDATE]) },
   ];
 
